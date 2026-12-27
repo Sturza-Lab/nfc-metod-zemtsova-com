@@ -1446,40 +1446,75 @@ html[data-theme="dark"] .audio-status {
 
 .master-heading {
   font-size: clamp(28px, 2.75vw, 38px);
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+}
+
+.master-photo {
+  margin: 0 0 16px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  background: var(--surface-tray);
+  aspect-ratio: 4 / 4.4;
+}
+
+.master-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 24%;
+  filter: saturate(0.84) contrast(1.03);
+}
+
+html[data-theme="dark"] .master-photo img {
+  filter: saturate(0.8) brightness(0.9) contrast(1.05);
 }
 
 .master-signature {
-  padding: 26px 24px;
+  padding: 18px 20px;
   border-radius: var(--r-lg);
   background: var(--surface);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-card);
-  display: grid;
-  gap: 6px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
 }
 
 .master-signature > span:first-child {
+  flex: 0 0 auto;
   font-family: var(--serif);
-  font-size: clamp(64px, 7vw, 96px);
-  line-height: 0.95;
+  font-size: clamp(48px, 4.5vw, 64px);
+  line-height: 0.92;
   letter-spacing: -0.04em;
   color: var(--accent);
 }
 
+.master-signature-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
 .master-signature p {
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.35;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
   color: var(--ink);
 }
 
 .master-signature .signature-name {
-  margin-top: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
   font-size: 13px;
+  line-height: 1.4;
   color: var(--ink-muted);
+}
+
+@media (max-width: 760px) {
+  .master-photo {
+    aspect-ratio: 4 / 4.4;
+    max-height: 440px;
+  }
 }
 
 .master-story {
