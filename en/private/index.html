@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alexander Zemtsov · Neurofascial Architecture &amp; Structural Longevity (India 2027)</title>
+<meta name="description" content="Private partner briefing for luxury hotels, private clubs, and wellness venues in Mumbai, New Delhi, Pune, and North Goa. Exclusive 2-3 day visits limited to 14-21 guests.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/literata-regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/onest-regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/onest-semibold.woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: 'Literata';
+    src: url('/assets/fonts/literata-regular.woff2') format('woff2'),
+         url('/assets/fonts/literata-regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Onest';
+    src: url('/assets/fonts/onest-regular.woff2') format('woff2'),
+         url('/assets/fonts/onest-regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Onest';
+    src: url('/assets/fonts/onest-semibold.woff2') format('woff2'),
+         url('/assets/fonts/onest-semibold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #F5F8FC;
+    --paper: #FFFFFF;
+    --ink: #0D1726;
+    --muted: #4A5A70;
+    --line: #DCE5F0;
+    --accent: #1B6CB5;
+    --accent-deep: #1456E8;
+    --accent-soft: #EBF3FC;
+    --dark: #0D1726;
+    --dark-card: #152338;
+    --radius: 20px;
+    --maxw: 1120px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(245, 248, 252, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .brand strong {
+    font-family: 'Literata', Georgia, serif;
+    font-size: 19px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .brand span {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .nav a:hover { color: var(--ink); }
+  .header-cta {
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .header-cta:hover {
+    background: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  /* Hero */
+  .hero {
+    padding: 64px 0 48px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .eyebrow {
+    margin: 0 0 18px;
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid #C9DDF3;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0 0 22px;
+    font-family: 'Literata', Georgia, serif;
+    font-size: clamp(34px, 4.4vw, 52px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .hero-lead {
+    margin: 0 0 30px;
+    font-size: 18px;
+    line-height: 1.58;
+    color: var(--muted);
+    max-width: 560px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 26px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .btn-primary:hover {
+    background: var(--accent-deep);
+    transform: translateY(-1px);
+  }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 22px;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    transition: border-color 0.2s ease;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: 0 22px 54px rgba(13, 23, 38, 0.07);
+  }
+  .hero-photo {
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 875 / 1080;
+    background: #E8EFF7;
+  }
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .hero-caption {
+    padding: 14px 6px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hero-caption strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .hero-caption span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Metrics strip */
+  .metrics {
+    margin-top: 44px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    overflow: hidden;
+  }
+  .metric {
+    padding: 24px 26px;
+    border-right: 1px solid var(--line);
+  }
+  .metric:last-child { border-right: none; }
+  .metric b {
+    display: block;
+    font-family: 'Literata', Georgia, serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .metric span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Audio strip */
+  .audio-section {
+    padding: 12px 0 36px;
+  }
+  .audio-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+  }
+  .audio-copy h2 {
+    margin: 0 0 4px;
+    font-family: 'Literata', Georgia, serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .audio-copy p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .audio-card audio {
+    width: 100%;
+    max-width: 440px;
+    height: 42px;
+  }
+
+  /* Sections */
+  section.block {
+    padding: 58px 0;
+  }
+  .section-head {
+    max-width: 680px;
+    margin-bottom: 34px;
+  }
+  .section-kicker {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .section-head h2 {
+    margin: 0 0 12px;
+    font-family: 'Literata', Georgia, serif;
+    font-size: clamp(28px, 3.2vw, 38px);
+    font-weight: 400;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+  }
+  .section-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  /* 3 Cards */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .card-index {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .card h3 {
+    margin: 0 0 10px;
+    font-family: 'Literata', Georgia, serif;
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.28;
+    color: var(--ink);
+  }
+  .card p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  /* 2-Stage Format */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  .stage-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .stage-card.primary {
+    background: var(--accent-soft);
+    border-color: #B9D4F0;
+  }
+  .stage-tag {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .stage-card.primary .stage-tag {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .stage-card h3 {
+    margin: 0;
+    font-family: 'Literata', Georgia, serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.24;
+  }
+  .stage-card p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .stage-card ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    color: var(--ink);
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .stage-card li { margin-bottom: 6px; }
+
+  /* Hosting terms */
+  .terms-panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 34px 36px;
+  }
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px 36px;
+  }
+  .term-item strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .term-item p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  /* Dark Demo CTA */
+  .demo-band {
+    padding: 36px 0 68px;
+  }
+  .demo-box {
+    background: var(--dark);
+    color: #FFFFFF;
+    border-radius: 26px;
+    padding: 52px 54px;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .demo-kicker {
+    margin: 0 0 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8FC0EE;
+  }
+  .demo-box h2 {
+    margin: 0 0 16px;
+    font-family: 'Literata', Georgia, serif;
+    font-size: clamp(28px, 3.2vw, 38px);
+    font-weight: 400;
+    line-height: 1.18;
+    color: #FFFFFF;
+  }
+  .demo-box p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #C8D6E6;
+  }
+  .demo-action {
+    background: var(--dark-card);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .demo-dates {
+    font-size: 13px;
+    color: #9EC8EF;
+    line-height: 1.5;
+  }
+  .demo-dates strong {
+    display: block;
+    color: #FFFFFF;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .demo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .demo-btn:hover {
+    background: #DCEBFA;
+    transform: translateY(-1px);
+  }
+  .demo-email {
+    font-size: 13px;
+    color: #C8D6E6;
+    text-align: center;
+    word-break: break-word;
+  }
+  .demo-email a {
+    color: #FFFFFF;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 0 44px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .footer-note {
+    margin: 0;
+    max-width: 780px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  /* Responsive */
+  @media (max-width: 920px) {
+    .hero-grid,
+    .grid-3,
+    .grid-2,
+    .demo-box {
+      grid-template-columns: 1fr;
+    }
+    .metrics {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .metric:nth-child(2) { border-right: none; }
+    .metric:nth-child(1),
+    .metric:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .audio-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .audio-card audio { max-width: 100%; }
+    .terms-grid { grid-template-columns: 1fr; }
+    .nav { display: none; }
+  }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 0 18px; }
+    .header-inner { height: 64px; gap: 10px; }
+    .brand span { display: none; }
+    .header-cta { padding: 8px 14px; font-size: 12px; }
+    .hero { padding: 36px 0 28px; }
+    .hero-lead { font-size: 16px; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .metrics { margin-top: 28px; }
+    .metric { padding: 18px 16px; }
+    .metric b { font-size: 24px; }
+    section.block { padding: 40px 0; }
+    .card, .stage-card, .terms-panel { padding: 22px; }
+    .demo-box { padding: 30px 22px; border-radius: 20px; }
+    .demo-action { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <strong>Alexander Zemtsov</strong>
+      <span>Private Residencies</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#method">Method</a>
+      <a href="#format">2-3 Day Format</a>
+      <a href="#hosts">For Hosts</a>
+    </nav>
+    <a class="header-cta" href="mailto:neuro.zemtsov@gmail.com?subject=India%20Private%20Visit%20-%20Demo%20Request">Request Private Demo</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Structural Longevity &amp; Neurofascial Architecture · India 2027</p>
+          <h1>Neurofascial Architecture for Private Clubs, Luxury Hotels &amp; Wellness Sanctuaries</h1>
+          <p class="hero-lead">Alexander Zemtsov brings 21 years of hands-on European structural longevity and non-invasive postural and facial architecture to select venues in Mumbai, New Delhi, Pune, and North Goa. Exclusive 2-3 day visits strictly limited to 14-21 guests</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#demo">Request a Complimentary 20-Min Demo</a>
+            <a class="btn-ghost" href="#format">See the 2-3 Day Format</a>
+          </div>
+        </div>
+
+        <figure class="hero-card" style="margin:0">
+          <div class="hero-photo">
+            <img src="/assets/photo/aleksandr-user-selected-2026-10-13.jpeg" width="875" height="1280" alt="Alexander Zemtsov during a Neurofascial Correction session">
+          </div>
+          <figcaption class="hero-caption">
+            <strong>Alexander Zemtsov</strong>
+            <span>21 years in practice · 8,000+ clients across Europe, UAE &amp; Asia</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="metrics" aria-label="Key facts">
+        <div class="metric">
+          <b>21 Years</b>
+          <span>Hands-on experience</span>
+        </div>
+        <div class="metric">
+          <b>8,000+</b>
+          <span>Private clients worldwide</span>
+        </div>
+        <div class="metric">
+          <b>2-3 Days</b>
+          <span>Exclusive visit per city</span>
+        </div>
+        <div class="metric">
+          <b>14-21 Slots</b>
+          <span>Maximum 7 guests per day</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="audio-section" aria-label="Voice overview">
+    <div class="wrap">
+      <div class="audio-card">
+        <div class="audio-copy">
+          <h2>Hear Alexander introduce the method</h2>
+          <p>Direct English voice overview for venue partners and private hosts · 8 min 31 sec</p>
+        </div>
+        <audio controls preload="none" src="/assets/audio/alexandr-nfk-en.mp3"></audio>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="method">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">Why India · Why Now</p>
+        <h2>Why this fills a rare gap for discerning guests</h2>
+        <p>When your body is aligned, your energy, focus, and daily stamina grow stronger. This work offers something truly distinct from relaxation spa menus</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-index">01 / Beyond Traditional Spa</span>
+          <h3>Precision European bodywork</h3>
+          <p>Discerning Indian guests know Ayurveda, yoga, and relaxation massage intimately. They look for rare European structural bodywork that releases deep tension without sharp twists or cracking</p>
+        </article>
+        <article class="card">
+          <span class="card-index">02 / Whole-Life Performance</span>
+          <h3>Clarity, posture, and stamina</h3>
+          <p>When deep muscular tension releases from the neck, jaw, and spine, clients report clearer focus, steadier stamina for demanding leadership, calmer presence, and natural posture</p>
+        </article>
+        <article class="card">
+          <span class="card-index">03 / Visible Functional Checks</span>
+          <h3>Felt and seen immediately</h3>
+          <p>Every session starts and ends with simple functional movement and alignment checks, including leg-length balance, so guests feel and observe the shift right away</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="format">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">The Signature Format</p>
+        <h2>Exclusive 2-3 day visits with zero long-term lock-in</h2>
+        <p>Alexander does not run multi-week resort residencies. We keep the focused, high-demand format proven across Europe, the UAE, and Asia</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="stage-card primary">
+          <span class="stage-tag">Stage 1 · At Your Venue</span>
+          <h3>2-3 Days Only · First-Stage Atlas Neuro-Correction</h3>
+          <p>A rare, high-status entry window hosted inside your private club, hotel suite, or wellness space</p>
+          <ul>
+            <li>Up to 7 private 60-minute sessions per day (14-21 slots total per city)</li>
+            <li>First-Stage Atlas Neuro-Correction only, performed calmly by hand with a precision targeted probe</li>
+            <li>Zero cracking, zero recovery downtime, compact equipment</li>
+            <li>Strong scarcity and prestige for your member or VIP guest calendar</li>
+          </ul>
+        </article>
+
+        <article class="stage-card">
+          <span class="stage-tag">Stages 2 &amp; 3 · Continuation</span>
+          <h3>Private Sanctuary Journey in India</h3>
+          <p>Guests who choose to continue 6-8 weeks after the initial session are invited to our upcoming dedicated sanctuary in India</p>
+          <ul>
+            <li>Follow-up alignment stages (Stages 2 &amp; 3) at a calm pace</li>
+            <li>Spinatria back-chain release and deep fascial work</li>
+            <li>Your venue remains the coveted entry point without long-term room commitments</li>
+            <li>Ongoing guest support between visits in English and Russian</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="hosts">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">For Hosting Venues</p>
+        <h2>Simple, transparent partnership terms</h2>
+        <p>Designed to fit smoothly into the operations and standards of five-star hotels, private members' clubs, and boutique longevity spaces</p>
+      </div>
+
+      <div class="terms-panel">
+        <div class="terms-grid">
+          <div class="term-item">
+            <strong>Space required</strong>
+            <p>One quiet, private room with a standard bodywork table for 2-3 consecutive days</p>
+          </div>
+          <div class="term-item">
+            <strong>Commercial benchmark</strong>
+            <p>International tier starting from $350-500+ (EUR 350+) per initial session, finalized jointly with the hosting venue</p>
+          </div>
+          <div class="term-item">
+            <strong>Clean billing &amp; compliance</strong>
+            <p>100% of guest bookings and receipts are processed directly through the hosting venue under a formal partnership agreement. Strictly non-medical structural alignment and wellness</p>
+          </div>
+          <div class="term-item">
+            <strong>Upcoming availability</strong>
+            <p>Planning formal 2-3 day visits for late 2027 and 2028 across Mumbai, New Delhi, Pune, and North Goa</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-band" id="demo">
+    <div class="wrap">
+      <div class="demo-box">
+        <div>
+          <p class="demo-kicker">Complimentary Private Demo · Jan-Feb 2027</p>
+          <h2>Experience the method firsthand in 20 minutes</h2>
+          <p>Alexander is in North Goa until February 19, 2027, with private scouting visits to Pune and Mumbai scheduled for January 19-25 and New Delhi available by appointment in late January - early February. We offer complimentary 20-minute demonstration sessions strictly for venue owners, spa directors, and wellness leads, with zero obligation and zero sales pressure</p>
+        </div>
+        <div class="demo-action">
+          <div class="demo-dates">
+            <strong>Private Demo Windows</strong>
+            North Goa (Assagao / Siolim): Jan 10-18, 2027<br>
+            Pune &amp; Mumbai: Jan 19-25, 2027<br>
+            New Delhi &amp; Gurgaon: Late Jan - Early Feb (by appointment)
+          </div>
+          <a class="demo-btn" href="mailto:neuro.zemtsov@gmail.com?subject=Complimentary%2020-Min%20Demo%20-%20India%202027">Schedule a Private Demo via Email</a>
+          <div class="demo-email">Direct email: <a href="mailto:neuro.zemtsov@gmail.com">neuro.zemtsov@gmail.com</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <span>Alexander Zemtsov · Neurofascial Correction · International Private Residencies</span>
+      <span>Mumbai · New Delhi · Pune · North Goa · Dubai</span>
+    </div>
+    <p class="footer-note">Non-medical structural bodywork and wellness sessions; not a substitute for licensed medical care. Private partner briefing page (not indexed for public search).</p>
+  </div>
+</footer>
+
+</body>
+</html>
