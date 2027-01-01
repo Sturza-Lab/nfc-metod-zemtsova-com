@@ -11,7 +11,8 @@
   if (!me) return;
   var ID = me.getAttribute("data-counter");
   if (!ID) return;
-  var POLICY = me.getAttribute("data-policy") || "/politika.html#analytics";
+  var isEn = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+  var POLICY = me.getAttribute("data-policy") || (isEn ? "/en/privacy.html#analytics" : "/politika.html#analytics");
   var C = {
     accent: me.getAttribute("data-accent") || "#244c3c",
     ink: me.getAttribute("data-ink") || "#263d32",
@@ -71,10 +72,15 @@
     if (!document.getElementById("kd-consent-css")) { var st = document.createElement("style"); st.id = "kd-consent-css"; st.textContent = CSS; document.head.appendChild(st); }
     box = document.createElement("div"); box.className = "kd-consent"; box.setAttribute("role", "dialog");
     box.setAttribute("aria-labelledby", "kd-c-t"); box.setAttribute("aria-describedby", "kd-c-d");
-    box.innerHTML = "<p class=\"kd-c-t\" id=\"kd-c-t\">Можно мы будем смотреть, как вы пользуетесь сайтом?</p>" +
-      "<p class=\"kd-c-d\" id=\"kd-c-d\">Так мы понимаем, какие страницы вам полезны, и делаем сайт удобнее. Для этого мы используем Яндекс Метрику. " +
-      "Экран мы не записываем, а то, что вы вводите в формах, не передаём. Передумать можно в любой момент. <a href=\"" + POLICY + "\">Подробнее</a></p>" +
-      "<div class=\"kd-consent__row\"><button type=\"button\" class=\"kd-consent__yes\">Да, можно</button><button type=\"button\" class=\"kd-consent__no\">Не нужно</button></div>";
+    box.innerHTML = isEn
+      ? "<p class=\"kd-c-t\" id=\"kd-c-t\">May we measure how you use this site?</p>" +
+        "<p class=\"kd-c-d\" id=\"kd-c-d\">This helps us see which pages are useful and improve the site. We use Yandex Metrika for this. " +
+        "We do not record your screen or send anything you type into forms. You can change your choice anytime. <a href=\"" + POLICY + "\">Learn more</a></p>" +
+        "<div class=\"kd-consent__row\"><button type=\"button\" class=\"kd-consent__yes\">Yes, allow</button><button type=\"button\" class=\"kd-consent__no\">No thanks</button></div>"
+      : "<p class=\"kd-c-t\" id=\"kd-c-t\">Можно мы будем смотреть, как вы пользуетесь сайтом?</p>" +
+        "<p class=\"kd-c-d\" id=\"kd-c-d\">Так мы понимаем, какие страницы вам полезны, и делаем сайт удобнее. Для этого мы используем Яндекс Метрику. " +
+        "Экран мы не записываем, а то, что вы вводите в формах, не передаём. Передумать можно в любой момент. <a href=\"" + POLICY + "\">Подробнее</a></p>" +
+        "<div class=\"kd-consent__row\"><button type=\"button\" class=\"kd-consent__yes\">Да, можно</button><button type=\"button\" class=\"kd-consent__no\">Не нужно</button></div>";
     box.querySelector(".kd-consent__yes").addEventListener("click", function () { choose("yes"); });
     box.querySelector(".kd-consent__no").addEventListener("click", function () { choose("no"); });
     document.body.appendChild(box);
@@ -83,7 +89,7 @@
   function footerLink() {
     var host = document.querySelector("footer"); if (!host || host.querySelector("[data-kd-consent]")) return;
     var p = document.createElement("p"); p.style.cssText = "margin:12px 0 0;font-size:12px;text-align:center";
-    var a = document.createElement("a"); a.href = "#"; a.setAttribute("data-kd-consent", ""); a.textContent = "Настройки аналитики";
+    var a = document.createElement("a"); a.href = "#"; a.setAttribute("data-kd-consent", ""); a.textContent = isEn ? "Analytics settings" : "Настройки аналитики";
     p.appendChild(a); host.appendChild(p);
   }
   document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-kd-consent]"); if (t) { e.preventDefault(); show(); } });

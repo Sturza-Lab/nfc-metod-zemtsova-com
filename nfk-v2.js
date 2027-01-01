@@ -1,4 +1,7 @@
 (() => {
+  /* Language detection */
+  const isEn = (document.documentElement.lang || "").toLowerCase().startsWith("en");
+
   /* Theme toggle with localStorage persistence */
   const THEME_KEY = "nfk-theme";
   const root = document.documentElement;
@@ -12,9 +15,15 @@
     }
     if (toggleBtn) {
       const isDark = theme === "dark";
+      const label = isEn
+        ? (isDark ? "Switch to light theme" : "Switch to dark theme")
+        : (isDark ? "Включить светлую тему" : "Включить тёмную тему");
+      const title = isEn
+        ? (isDark ? "Light theme" : "Dark theme")
+        : (isDark ? "Светлая тема" : "Тёмная тема");
       toggleBtn.setAttribute("aria-pressed", String(isDark));
-      toggleBtn.setAttribute("aria-label", isDark ? "Включить светлую тему" : "Включить тёмную тему");
-      toggleBtn.setAttribute("title", isDark ? "Светлая тема" : "Тёмная тема");
+      toggleBtn.setAttribute("aria-label", label);
+      toggleBtn.setAttribute("title", title);
     }
   };
 
@@ -46,10 +55,10 @@
       retries += 1;
       const src = heroImg.parentNode && heroImg.parentNode.querySelector("source");
       if (retries < 3 && src) {
-        src.srcset = "assets/photo/aleksandr-cutout-3.webp?r=" + Date.now();
+        src.srcset = "/assets/photo/aleksandr-cutout-3.webp?r=" + Date.now();
       } else {
         if (src) src.remove();
-        if (retries < 5) heroImg.src = "assets/photo/aleksandr-cutout-3.png?r=" + Date.now();
+        if (retries < 5) heroImg.src = "/assets/photo/aleksandr-cutout-3.png?r=" + Date.now();
       }
     });
   }
@@ -75,7 +84,9 @@
           if ((err && err.name === "AbortError") || audio.paused === false) return;
           if (statusEl) {
             statusEl.hidden = false;
-            statusEl.textContent = "Не удалось запустить аудио. Попробуйте ещё раз";
+            statusEl.textContent = isEn
+              ? "Could not play audio. Please try again"
+              : "Не удалось запустить аудио. Попробуйте ещё раз";
           }
         });
       } else {
@@ -84,11 +95,11 @@
     });
     audio.addEventListener("play", () => {
       playBtn.textContent = "Ⅱ";
-      playBtn.setAttribute("aria-label", "Пауза");
+      playBtn.setAttribute("aria-label", isEn ? "Pause audio" : "Пауза");
     });
     audio.addEventListener("pause", () => {
       playBtn.textContent = "▶";
-      playBtn.setAttribute("aria-label", "Слушать аудио");
+      playBtn.setAttribute("aria-label", isEn ? "Play audio" : "Слушать аудио");
     });
     audio.addEventListener("playing", () => {
       if (statusEl) statusEl.hidden = true;
@@ -133,7 +144,7 @@
 
     const hint = document.createElement("span");
     hint.className = "visit-hint";
-    hint.textContent = "Листайте шаги вбок";
+    hint.textContent = isEn ? "Swipe steps sideways" : "Листайте шаги вбок";
 
     const buttons = document.createElement("div");
     buttons.className = "visit-arrows";
@@ -142,15 +153,15 @@
     prev.type = next.type = "button";
     prev.textContent = "←";
     next.textContent = "→";
-    prev.setAttribute("aria-label", "Предыдущий шаг");
-    next.setAttribute("aria-label", "Следующий шаг");
+    prev.setAttribute("aria-label", isEn ? "Previous step" : "Предыдущий шаг");
+    next.setAttribute("aria-label", isEn ? "Next step" : "Следующий шаг");
     buttons.append(prev, next);
     bar.append(hint, buttons);
 
     const track = document.createElement("ol");
     track.className = "visit-track";
     track.tabIndex = 0;
-    track.setAttribute("aria-label", "Шаги приёма, листайте вбок");
+    track.setAttribute("aria-label", isEn ? "Session steps, swipe sideways" : "Шаги приёма, листайте вбок");
 
     steps.forEach((step, i) => {
       const card = document.createElement("li");
@@ -165,7 +176,9 @@
 
       const count = document.createElement("span");
       count.className = "visit-card-count";
-      count.textContent = `Шаг ${i + 1} из ${steps.length}`;
+      count.textContent = isEn
+        ? `Step ${i + 1} of ${steps.length}`
+        : `Шаг ${i + 1} из ${steps.length}`;
 
       const stage = document.createElement("span");
       stage.className = "visit-card-stage";
@@ -241,6 +254,7 @@
     const prev = viewer.querySelector("#review-viewer-prev");
     const next = viewer.querySelector("#review-viewer-next");
     const count = viewer.querySelector("#review-viewer-count");
+    const translationEl = viewer.querySelector("#review-viewer-translation");
     let current = 0;
 
     const show = (i) => {
@@ -249,6 +263,11 @@
       img.src = source.getAttribute("src");
       img.alt = source.alt;
       if (count) count.textContent = `${i + 1} / ${cards.length}`;
+      if (translationEl) {
+        const tr = cards[i].dataset.translation || "";
+        translationEl.textContent = tr;
+        translationEl.hidden = !tr;
+      }
       if (prev) prev.disabled = i === 0;
       if (next) next.disabled = i === cards.length - 1;
       if (body) body.scrollTop = 0;
